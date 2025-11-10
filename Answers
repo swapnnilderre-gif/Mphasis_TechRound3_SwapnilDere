@@ -1,0 +1,289 @@
+1️⃣ Build a complete landing page with multiple sections (Header, About, Services, Contact) using semantic HTML and smooth scroll navigation.
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Landing Page</title>
+<style>
+  :root{--accent:#2b7cff}
+  body {font-family: Arial, sans-serif; margin:0; scroll-behavior:smooth;}
+  header{position:fixed;top:0;width:100%;background:#fff;border-bottom:1px solid #eee;z-index:10}
+  nav{display:flex;gap:16px;padding:12px 24px;}
+  nav a{text-decoration:none;color:#333;}
+  nav a:hover{color:var(--accent);}
+  section{padding:100px 24px 80px;min-height:80vh;}
+  .hero{background:#eef;display:flex;align-items:center;justify-content:center;}
+  footer{text-align:center;padding:20px;border-top:1px solid #eee;}
+</style>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section id="home" class="hero">
+  <h1>Welcome to Our Website</h1>
+</section>
+<section id="about">
+  <h2>About</h2><p>About content goes here.</p>
+</section>
+<section id="services">
+  <h2>Services</h2><p>We offer web design, development, and consulting.</p>
+</section>
+<section id="contact">
+  <h2>Contact</h2><p>Contact us at: example@mail.com</p>
+</section>
+<footer>© 2025 Mphasis</footer>
+</body>
+</html>
+
+2️⃣ Design a responsive pricing card layout that adjusts based on screen size using Flexbox or Grid.
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{font-family:Arial;margin:20px;}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));}
+.card{border:1px solid #ddd;border-radius:10px;padding:20px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,0.1);}
+.price{font-size:24px;color:#2b7cff;}
+.btn{display:inline-block;margin-top:10px;background:#2b7cff;color:#fff;padding:8px 16px;border-radius:6px;text-decoration:none;}
+</style>
+</head>
+<body>
+<div class="grid">
+  <div class="card"><h3>Basic</h3><p class="price">$9/mo</p><a class="btn">Choose</a></div>
+  <div class="card"><h3>Pro</h3><p class="price">$29/mo</p><a class="btn">Choose</a></div>
+  <div class="card"><h3>Enterprise</h3><p class="price">$99/mo</p><a class="btn">Choose</a></div>
+</div>
+</body>
+</html>
+
+3️⃣ Create a tooltip effect that appears above an element on hover using only CSS.
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><style>
+.tooltip{position:relative;cursor:pointer;}
+.tooltip .tip{visibility:hidden;opacity:0;position:absolute;bottom:125%;left:50%;transform:translateX(-50%);
+background:#333;color:#fff;padding:5px 8px;border-radius:4px;transition:opacity .2s;}
+.tooltip:hover .tip{visibility:visible;opacity:1;}
+.tooltip .tip::after{content:"";position:absolute;top:100%;left:50%;margin-left:-5px;border:5px solid transparent;border-top-color:#333;}
+</style></head>
+<body>
+<p>Hover <span class="tooltip">here<span class="tip">Tooltip text</span></span> to see tooltip.</p>
+</body></html>
+
+4️⃣ Build a sticky navigation bar that stays fixed during scroll and highlights the active section dynamically.
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{margin:0;font-family:Arial;}
+header{position:sticky;top:0;background:#fff;z-index:10;border-bottom:1px solid #ccc;}
+nav{display:flex;gap:10px;padding:10px 20px;}
+nav a{text-decoration:none;color:#000;}
+nav a.active{color:#fff;background:#2b7cff;padding:4px 8px;border-radius:4px;}
+section{height:100vh;padding:40px;}
+</style></head>
+<body>
+<header><nav id="nav"><a href="#a">A</a><a href="#b">B</a><a href="#c">C</a></nav></header>
+<section id="a" style="background:#eef">A</section>
+<section id="b" style="background:#efe">B</section>
+<section id="c" style="background:#fee">C</section>
+<script>
+const links=document.querySelectorAll('#nav a');
+const sections=[...links].map(a=>document.querySelector(a.hash));
+window.addEventListener('scroll',()=>{
+  const y=scrollY+80;
+  sections.forEach((s,i)=>links[i].classList.toggle('active',y>=s.offsetTop&&y<s.offsetTop+s.offsetHeight));
+});
+</script>
+</body></html>
+
+5️⃣ Implement a dynamic table that displays data fetched via an API using JavaScript.
+<!doctype html>
+<html><body>
+<h3>Users Table</h3>
+<table border="1" cellpadding="8"><thead><tr><th>ID</th><th>Name</th><th>Email</th></tr></thead><tbody id="body"></tbody></table>
+<script>
+fetch('https://jsonplaceholder.typicode.com/users')
+  .then(r=>r.json())
+  .then(data=>{
+    document.getElementById('body').innerHTML=data.map(u=>`<tr><td>${u.id}</td><td>${u.name}</td><td>${u.email}</td></tr>`).join('');
+  })
+  .catch(()=>alert('Error loading data'));
+</script>
+</body></html>
+
+6️⃣ Write a JavaScript function to debounce another function with a delay parameter.
+function debounce(fn, delay){
+  let timer;
+  return (...args)=>{
+    clearTimeout(timer);
+    timer=setTimeout(()=>fn(...args),delay);
+  };
+}
+
+7️⃣ Create a function to deep clone nested arrays and objects without using JSON.parse.
+function deepClone(obj, map=new WeakMap()){
+  if(obj===null || typeof obj!=='object') return obj;
+  if(map.has(obj)) return map.get(obj);
+  const copy = Array.isArray(obj)?[]:{};
+  map.set(obj,copy);
+  for(const key in obj) copy[key]=deepClone(obj[key],map);
+  return copy;
+}
+
+8️⃣ Implement a simple JavaScript module pattern using closures with private and public methods.
+const CounterModule = (function(){
+  let count=0;
+  function inc(){return ++count;}
+  function dec(){return --count;}
+  function get(){return count;}
+  return {inc,dec,get};
+})();
+
+9️⃣ Fetch data from a public API and display it in a list with proper error and loading states.
+<!doctype html>
+<html><body>
+<div id="msg"></div><ul id="list"></ul>
+<script>
+async function load(){
+  const m=document.getElementById('msg');m.textContent='Loading...';
+  try{
+    const res=await fetch('https://jsonplaceholder.typicode.com/posts?_limit=5');
+    const data=await res.json();
+    document.getElementById('list').innerHTML=data.map(d=>`<li>${d.title}</li>`).join('');
+    m.textContent='';
+  }catch{m.textContent='Error loading data';}
+}
+load();
+</script></body></html>
+
+🔟 Write a function to check if parentheses in a string are balanced.
+function isBalanced(str){
+  const map={')':'(',']':'[','}':'{'};
+  const stack=[];
+  for(const ch of str){
+    if('([{'.includes(ch)) stack.push(ch);
+    else if(')]}'.includes(ch) && stack.pop()!==map[ch]) return false;
+  }
+  return stack.length===0;
+}
+
+11️⃣ Group an array of objects by a given key (e.g., department).
+function groupBy(arr,key){
+  return arr.reduce((acc,cur)=>{
+    (acc[cur[key]] ||= []).push(cur);
+    return acc;
+  },{});
+}
+
+12️⃣ Create a reusable React component that fetches and displays user data with pagination.
+import React,{useState,useEffect} from 'react';
+export default function UsersList(){
+  const [data,setData]=useState([]);const [page,setPage]=useState(1);
+  useEffect(()=>{fetch('https://jsonplaceholder.typicode.com/users')
+    .then(r=>r.json()).then(setData)},[]);
+  const perPage=5;const total=Math.ceil(data.length/perPage);
+  const show=data.slice((page-1)*perPage,page*perPage);
+  return (<div>
+    <ul>{show.map(u=><li key={u.id}>{u.name}</li>)}</ul>
+    <button disabled={page===1} onClick={()=>setPage(p=>p-1)}>Prev</button>
+    <button disabled={page===total} onClick={()=>setPage(p=>p+1)}>Next</button>
+  </div>);
+}
+
+13️⃣ Build a small React Todo App (add, delete, mark done).
+import React,{useState} from 'react';
+export default function Todo(){
+  const [list,setList]=useState([]);const [txt,setTxt]=useState('');
+  const add=()=>{if(!txt.trim())return;setList([...list,{id:Date.now(),txt,done:false}]);setTxt('');};
+  const toggle=id=>setList(list.map(i=>i.id===id?{...i,done:!i.done}:i));
+  const del=id=>setList(list.filter(i=>i.id!==id));
+  return(<div>
+    <input value={txt} onChange={e=>setTxt(e.target.value)} /><button onClick={add}>Add</button>
+    <ul>{list.map(i=><li key={i.id}>
+      <input type="checkbox" checked={i.done} onChange={()=>toggle(i.id)} />
+      <span style={{textDecoration:i.done?'line-through':'none'}}>{i.txt}</span>
+      <button onClick={()=>del(i.id)}>X</button>
+    </li>)}</ul>
+  </div>);
+}
+
+14️⃣ Create a custom React hook (useFetch) to fetch data and manage loading/error states.
+import {useState,useEffect} from 'react';
+export default function useFetch(url){
+  const [data,setData]=useState(null),[loading,setL]=useState(true),[err,setE]=useState(null);
+  useEffect(()=>{
+    fetch(url).then(r=>r.json()).then(setData).catch(e=>setE(e.message)).finally(()=>setL(false));
+  },[url]);
+  return {data,loading,err};
+}
+
+15️⃣ Implement form validation in React with inline error messages.
+import React,{useState} from 'react';
+export default function Form(){
+  const [v,setV]=useState({name:'',email:''});const [err,setE]=useState({});
+  const check=()=>{const e={};if(!v.name)e.name='Name required';
+  if(!/\S+@\S+\.\S+/.test(v.email))e.email='Valid email required';return e;};
+  const sub=e=>{e.preventDefault();const er=check();setE(er);if(!Object.keys(er).length)alert('Submitted');};
+  return(<form onSubmit={sub}>
+    <input placeholder="Name" value={v.name} onChange={e=>setV({...v,name:e.target.value})}/>{err.name&&<div>{err.name}</div>}
+    <input placeholder="Email" value={v.email} onChange={e=>setV({...v,email:e.target.value})}/>{err.email&&<div>{err.email}</div>}
+    <button>Submit</button>
+  </form>);
+}
+
+16️⃣ Build a React theme toggle (light/dark mode) using Context API.
+import React,{createContext,useContext,useState} from 'react';
+const ThemeContext=createContext();
+export const useTheme=()=>useContext(ThemeContext);
+export function ThemeProvider({children}){
+  const [t,setT]=useState('light');
+  const toggle=()=>setT(t==='light'?'dark':'light');
+  return <ThemeContext.Provider value={{t,toggle}}>{children}</ThemeContext.Provider>;
+}
+
+17️⃣ Optimize a large list in React using React.memo() or useMemo().
+import React,{useMemo} from 'react';
+const Row=React.memo(({val})=><li>{val}</li>);
+export default function LargeList({items}){
+  const sorted=useMemo(()=>[...items].sort(),[items]);
+  return <ul>{sorted.map((v,i)=><Row key={i} val={v}/>)}</ul>;
+}
+
+18️⃣ Create a CSS loading spinner animation using keyframes.
+<!doctype html>
+<html><head><style>
+.loader{width:50px;height:50px;border:6px solid #ccc;border-top-color:#2b7cff;border-radius:50%;animation:spin 1s linear infinite;margin:40px auto;}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style></head><body><div class="loader"></div></body></html>
+
+19️⃣ Write a function to flatten a deeply nested array in JavaScript.
+function flatten(arr){
+  return arr.reduce((a,b)=>a.concat(Array.isArray(b)?flatten(b):b),[]);
+}
+
+20️⃣ Build a responsive dashboard layout with cards that resize dynamically based on viewport.
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{margin:0;font-family:Arial;background:#f6f6f6;}
+.grid{display:grid;gap:16px;padding:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));}
+.card{background:#fff;padding:20px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.1);}
+</style></head><body>
+<div class="grid">
+  <div class="card">Card 1</div>
+  <div class="card">Card 2</div>
+  <div class="card">Card 3</div>
+  <div class="card">Card 4</div>
+</div>
+</body></html>
